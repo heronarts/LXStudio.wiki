@@ -8,15 +8,13 @@ LX is a simple but powerful framework for developing real-time, point-based anim
 
 * [[Components|Learning LX: Components]]: an object in the system which utilizes a set of parameters and modulators to perform some task, e.g. an animation pattern
 
-Next, you're ready for animation: [[Writing an LXPattern]]
+### Mapping fixtures and outputs
 
-### Developing your Model
+LX includes a dynamic system for defining a lighting structure as a collection of individual lighting fixtures in three-dimensional space. Basic primitive fixtures types are included in the application, for points, strips, grids, arcs, which can be mapped using common protocols.
 
-Soon to come, documentation of how to write your own LXModel object to represent your particular lighting sculpture and its components...
+* [[Custom JSON Fixtures]]: Define the geometry and output protocol of a custom lighting fixtures in a JSON file
 
-### Mapping your Hardware
-
-LX supports a variety of common lighting control protocols, such as ArtNet, OPC, etc. The [LXOutput package](http://lx.studio/api/heronarts/lx/output/package-summary.html) contains a variety of classes representing output types and datagrams. For a basic guide on how to use these classes: [[Mapping Outputs]]
+* [[Mapping Outputs]]he [LXOutput package](http://lx.studio/api/heronarts/lx/output/package-summary.html) contains a variety of classes representing output types which can be coded directly for custom applications
 
 ### Tutorials
 
