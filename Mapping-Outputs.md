@@ -1,4 +1,4 @@
-Output mapping is handled inside of the `initialize` callback method. Inside this method, you should construct the appropriate [LXOutput](http://lx.studio/api/heronarts/lx/output/LXOutput.html) and [LXDatagram](http://lx.studio/api/heronarts/lx/output/LXDatagram.html) objects and add them to the LX engine.
+Custom output mapping may be handled inside of the `initialize` callback method when using a static model. Inside this method, you should construct the appropriate [LXOutput](http://lx.studio/api/heronarts/lx/output/LXOutput.html) and [LXDatagram](http://lx.studio/api/heronarts/lx/output/LXDatagram.html) objects and add them to the LX output engine.
 
 ### ArtNet via UDP
 
