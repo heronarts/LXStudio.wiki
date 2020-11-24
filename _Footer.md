@@ -1,0 +1,1 @@
+&copy; 2020 [LX Studio](http://lx.studio/) &mdash; Heron Arts LLC
