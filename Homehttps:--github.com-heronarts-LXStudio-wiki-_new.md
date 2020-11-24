@@ -14,7 +14,7 @@ LX includes a dynamic system for defining a lighting structure as a collection o
 
 * [[Custom JSON Fixtures]]: Define the geometry and output protocol of a custom lighting fixtures in a JSON file
 
-* [[Mapping Outputs]]he [LXOutput package](http://lx.studio/api/heronarts/lx/output/package-summary.html) contains a variety of classes representing output types which can be coded directly for custom applications
+* [[Mapping Outputs]]: The [LXOutput package](http://lx.studio/api/heronarts/lx/output/package-summary.html) contains a variety of classes representing output types which can be coded directly for custom applications
 
 ### Tutorials
 
