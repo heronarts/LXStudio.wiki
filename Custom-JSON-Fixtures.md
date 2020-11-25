@@ -71,8 +71,17 @@ Here is example syntax indicating all possible fields. Fields are described in g
   ],
 
   "outputs": [
-    { "protocol": "artnet", "host": "${stringParam}", "start": 0, "num": 100 },
-    { "protocol": "artnet", "host": "${stringParam}", "start": 100, "num": 30, "reverse": true, byteOrder: "rgbw" }
+    {
+      "protocol": "artnet",
+      "host": "127.0.0.1",
+      "start": 0, "num": 100
+    },
+    {
+      "protocol": "sacn",
+      "host": "${stringParam}",
+      "start": 100, "num": 30, "reverse": true,
+      "byteOrder": "rgbw"
+    }
   ],
 
   "meta": {
