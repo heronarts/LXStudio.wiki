@@ -24,7 +24,7 @@ Here is example syntax indicating all possible fields. Fields are described in g
     "stringParam": {
       "type": "string", "default": "text",
       "label": "String Param",
-      "description": "Example string parameter"
+      "description": "Example string parameter, holding a hostname"
     },
     "boolParam": {
       "type": "boolean", "default": false,
@@ -67,11 +67,18 @@ Here is example syntax indicating all possible fields. Fields are described in g
   ],
 
   "children": [
+    { "type": "child.lxf", "x": 10, "yaw": "90", "childStringParameter": "${stringParam}" }
   ],
 
   "outputs": [
-    {}
-  ]
+    { "protocol": "artnet", "host": "${stringParam}", "start": 0, "num": 100 },
+    { "protocol": "artnet", "host": "${stringParam}", "start": 100, "num": 30, "reverse": true, byteOrder: "rgbw" }
+  ],
+
+  "meta": {
+    "key1": "val2",
+    "key3": "val4"
+  }
 }
 ```
 ## Top-Level
@@ -166,12 +173,12 @@ Under the `children` field, a JSON fixture may contain and reference an array of
 * `type`: string which refers to the name of the child `.lxf` file
   * e.g. `"child"` would be used to reference `Fixtures/child.lxf`
   * e.g. `"subdir/child"` would be used to reference `Fixtures/subdir/child.lxf`
-* `x`: float X-coordinate of the child
-* `y`: float Y-coordinate of the child
-* `z`: float Z-coordinate of the child
-* `yaw`: Rotation about the vertical axis in degrees
-* `pitch`: Rotation about the horizontal axis in degrees
-* `roll`: Rotation about the depth axis in degrees
+* `x`: float X-coordinate of the child, relative to parent
+* `y`: float Y-coordinate of the child, relative to parent
+* `z`: float Z-coordinate of the child, relative to parent
+* `yaw`: Rotation about the vertical axis in degrees, relative to parent
+* `pitch`: Rotation about the horizontal axis in degrees, relative to parent
+* `roll`: Rotation about the depth axis in degrees, relative to parent
 * `scale`: Optional float to scale the whole child fixture by some factor
 * `modelKey`/`modelKeys`: optional string identifier keys for this arc
 * `meta`: an optional JSON dictionary of string key-value pairs passed to the model
@@ -181,8 +188,46 @@ If the child fixture defines any custom parameters, those values may be specifie
 
 ## Outputs
 
+The JSON fixture may define a number of output packets/protocols under the `outputs` JSON array. If only a single packet is needed, then this may be supplied on the `output` field.
+
+* `protocol`: Required string, one of the following:
+  * `artnet`/`artdmx`: an Art-Net DMX packet
+  * `artsync`: an ArtSync packet, with no payload
+  * `sacn`/`e131`: Streaming ACN E1.31
+  * `ddp`: Distributed Display Protocol [http://www.3waylabs.com/ddp/](http://www.3waylabs.com/ddp/)
+  * `opc`: Open Pixel Control [http://openpixelcontrol.org/](http://openpixelcontrol.org/)
+  * `kinet`: Color Kinetics KiNET
+* `transport`: Optional string, only supported for OPC, one of `udp`/`tcp`
+* `host`: String hostname for the destination
+* `port`: Optional port number if overriding the protocol default
+* `byteOrder`: Byte order of pixel data, a three or four character string containing `rgb` and optionally `w` 
+
+### Protocol Specific Fields
+
+* `universe`: DMX universe, only when using the `artnet` or `sacn` protocol
+* `dataOffset`: Data offset, only when using the `ddp` protocol
+* `channel`: OPC channel, only when using the `opc` procotol
+* `kinetPort`: KiNET port number, only when using the `kinet` protocol
+
+### Indexing
+
+A number of indexing fields specify which LEDs in the fixture should be encoded into this packet. The fields are as follows:
+
+* `start`: The integer index, relative to this fixture, of the first point to include in this packet (default is 0)
+* `num`: The integer total number of pixels to send in this packet (if not specified, all points in this fixture are included)
+* `stride`: Optional, integer number of points to jump by for each sequential pixel (default is 1)
+* `reverse`: Optional boolean, if `true` then the range defined will be sent in reverse order
+
+To construct a packet in which the encoded points are not all sequential, an array of `segments` may be defined. This JSON array is a list of JSON dictionaries, each defining a segment using the fields above. All of the segments will be concatenated to construct the packet.
+
+Note that `output`/`outputs` may be specified at the top level, or directly on strip, arc, or child definitions. In that case, the supplied indices are relative only to the points defined by the sub-fixture, not the entire parent fixture.
+
+## Metadata
+
+Optional string key-value pair metadata may be passed to the model. This can be queried by animation code using the `meta(String key)` method of the `LXModel` class.
+
+Metadata may be supplied at the top-level, or attached directly to any sub-fixture definition (whether a strip, arc, or child).
 
 
-## Meta Data
 
 
