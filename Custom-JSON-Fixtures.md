@@ -74,10 +74,40 @@ Here is example syntax indicating all possible fields. Fields are described in g
   ]
 }
 ```
+## Top-Level
 
-## Fields
+* `label` - this optional field supplies a default label that will be displayed for any new instantiation of this fixture type
 
-### Model Keys
+* `modelKeys` - an optional array of string identifiers that can be used to query this type of fixture in the LXModel hierarchy.
+
+* `modelKey` - an optional single string identifier, same as `modelKeys` but one string value instead of an array
+
+## Parameters
+
+Under the optional `parameters` field, variables can be defined. The `parameters` field must hold a dictionary. The keys are the names of parameters which can be later substituted. The UI will automatically display controls for modifying the values of these parameters, and their values can be used in variable substitutions for other values in the JSON file, or a child JSON file.
+
+### Fields
+
+* `type`: required, one of `int`,`float`,`boolean`,`string`
+* `default`: required, a default value for the parameter, must be of correct type
+* `label`: optional, a human-readable label for the parameter in the UI (if not supplied, the JSON key is used)
+* `description`: optional, a description of the functionality of this parameter that the UI will show on hover
+* `min`: optional, for integer parameters only, a minimum value
+* `max`: optional, for integer parameters only, a maximum value
+
+### Substitutions
+
+The keys in this JSON dictionary can be referenced via the syntax `"${varKey}"`, where `varKey` is the key for this parameter in the JSON dictionary. The substitution must appear inside a quote-encapsulated string. Keys must only be alphanumeric.
+
+Basic mathematical operators `+`,`-`,`*`,`/` are available to form simple expressions for integer and floating point values.
+
+## Geometry
+
+
+
+### Points
+
+* `points` 
 
 
 
