@@ -76,7 +76,7 @@ Here is example syntax indicating all possible fields. Fields are described in g
 ```
 ## Top-Level
 
-* `label` - this optional field supplies a default label that will be displayed for any new instantiation of this fixture type
+* `label` - this optional string field supplies a default label that will be displayed for any new instantiation of this fixture type
 
 * `modelKeys` - an optional array of string identifiers that can be used to query this type of fixture in the LXModel hierarchy.
 
@@ -103,13 +103,86 @@ Basic mathematical operators `+`,`-`,`*`,`/` are available to form simple expres
 
 ## Geometry
 
-
-
 ### Points
 
-* `points` 
+The `points` field holds an array of individual points that are part of this fixture, if it has any. Each point has the following fields:
+
+* `x`: float X-coordinate of the point
+* `y`: float Y-coordinate of the point
+* `z`: float Z-coordinate of the point
+
+### Strips
+
+The `strips` field holds an array of strips that are part of this fixture. Each strip has the following fields:
+
+* `x`: float X-coordinate of the start of the strip
+* `y`: float Y-coordinate of the start of the strip
+* `z`: float Z-coordinate of the start of the strip
+* `numPoints`: integer number of points in the strip
+* `spacing`: float spacing between points in the strip
+* `modelKey`/`modelKeys`: optional string identifier keys for this strip
+* `meta`: an optional JSON dictionary of string key-value pairs passed to the model
+* `output`/`outputs`: optional outputs may be specified here
+
+The orientation of the strip may be specified in one of two ways.
+
+* `direction`: a JSON dictionary with fields `x`,`y`,`z` that specify the direction (not the spacing) of the strip
+
+Alternatively, the strip may be rotated in space geometrically:
+
+* `yaw`: Rotation about the vertical axis in degrees
+* `pitch`: Rotation about the horizontal axis in degrees
+* `roll`: Rotation about the depth axis in degrees
+
+### Arcs
+
+The `arcs` field holds an array of arcs that are part of this fixture. Each arc has the following fields:
+
+* `x`: float X-coordinate of the start of the strip
+* `y`: float Y-coordinate of the start of the strip
+* `z`: float Z-coordinate of the start of the strip
+* `mode`: one of `center` or `origin` which specifies whether the given position is the center of the arc, or its first point
+* `numPoints`: integer number of points in the arc
+* `degrees`: float number of degrees the arc rotates around
+* `modelKey`/`modelKeys`: optional string identifier keys for this arc
+* `meta`: an optional JSON dictionary of string key-value pairs passed to the model
+* `output`/`outputs`: optional outputs may be specified here
+
+The orientation of the arc may be specified in one of three ways.
+
+* `normal`: a JSON dictionary with fields `x`,`y`,`z` that specifies the direction of a normal vector around which the arc rotates
+* `direction`: a JSON dictionary with fields `x`,`y`,`z` that specifies the direction of a tangent line at the arc's origin
+
+Alternatively, the arc may be rotated in space geometrically, similar to a strip:
+
+* `yaw`: Rotation about the vertical axis in degrees
+* `pitch`: Rotation about the horizontal axis in degrees
+* `roll`: Rotation about the depth axis in degrees
+
+### Children
+
+Under the `children` field, a JSON fixture may contain and reference an array of other child JSON fixtures. Each of these child objects is a JSON dictionary with the following fields.
+
+* `type`: string which refers to the name of the child `.lxf` file
+  * e.g. `"child"` would be used to reference `Fixtures/child.lxf`
+  * e.g. `"subdir/child"` would be used to reference `Fixtures/subdir/child.lxf`
+* `x`: float X-coordinate of the child
+* `y`: float Y-coordinate of the child
+* `z`: float Z-coordinate of the child
+* `yaw`: Rotation about the vertical axis in degrees
+* `pitch`: Rotation about the horizontal axis in degrees
+* `roll`: Rotation about the depth axis in degrees
+* `scale`: Optional float to scale the whole child fixture by some factor
+* `modelKey`/`modelKeys`: optional string identifier keys for this arc
+* `meta`: an optional JSON dictionary of string key-value pairs passed to the model
+* `output`/`outputs`: optional outputs may be specified here
+
+If the child fixture defines any custom parameters, those values may be specified directly on the child JSON dictionary.
+
+## Outputs
 
 
 
+## Meta Data
 
 
