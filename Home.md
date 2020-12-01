@@ -24,7 +24,7 @@ LX includes a dynamic system for defining a lighting structure as a collection o
 
 LX is designed to support headless operation. A typical workflow is to first use the full LX Studio application on a desktop machine to design and program your lighting effects. Then, for permanent installation, you can run your project file from a headless environment. This is often done using a [Raspberry Pi](https://www.raspberrypi.org/).
 
-* [[Raspberry Pi Guide]]
+* [[Raspberry Pi Guide|Raspberry Pi]]
 
 ### Learn More
 
