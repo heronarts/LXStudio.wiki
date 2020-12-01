@@ -4,7 +4,7 @@ The [Raspberry Pi](https://www.raspberrypi.org/) is an excellent target for runn
 
 To run headless, it is recommended to develop your project using the [LXStudio-IDE](https://github.com/heronarts/LXStudio-IDE) project template. The `main(String[] args)` method of the `LXStudioApp` class includes parameters to take a `--headless` command-line flag. If this flag is passed with a subsequent argument providing a path to a valid `.lxp` project file, the file will be loaded and run with no UI, using all of the options previously saved in the project file.
 
-### Networking Considerations on Linux
+### Linux Networking Settings
 
 If you are operating on a network where it is possible that some of your ethernet cables or LED controllers may be sporadically be unavailable, it should be noted that some of the default network settings on Raspberry Pi may result in high latency if output buffers become full due to ARP lookup failures.
 
