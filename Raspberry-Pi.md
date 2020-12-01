@@ -41,4 +41,4 @@ These lower values prevent a large number of packets (e.g. streaming ArtNet data
 
 More detailed documentation on these parameters is available at: [https://www.kernel.org/doc/Documentation/networking/ip-sysctl.txt](https://www.kernel.org/doc/Documentation/networking/ip-sysctl.txt)
 
-Many thanks to [Brian Bulkowski](http://bulkowski.org) for diagnosing these issues with the default Raspberry Pi configuration. 
+_Many thanks to [Brian Bulkowski](http://bulkowski.org) for diagnosing these issues with the default Raspberry Pi configuration and researching this solution._
