@@ -6,7 +6,7 @@ To run headless, it is recommended to develop your project using the [LXStudio-I
 
 ### Linux Networking Settings
 
-If you are operating on a network where it is possible that some of your ethernet cables or LED controllers may be sporadically be unavailable, it should be noted that some of the default network settings on Raspberry Pi may result in high latency if output buffers become full due to ARP lookup failures.
+If you are operating on a network where it is possible that some of your ethernet cables or LED controllers may be sporadically be unavailable, it should be noted that some of the default network settings on Raspberry Pi may result in high latency if output queues become saturated due to ARP lookup failures, interfering even with packets being sent to valid addresses. This behavior is noticeably different from that of desktop MacOS/Windows, both of which tolerate a stream of UDP packets to unresolvable addresses more gracefully.
 
 You may wish to edit the following kernel parameters to change these settings persistently.
 
