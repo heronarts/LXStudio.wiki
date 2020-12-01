@@ -20,6 +20,12 @@ LX includes a dynamic system for defining a lighting structure as a collection o
 
 * [[Tempo-Based Effects|Tutorial: Tempo]]: Writing time-synced routines based upon musical tempo
 
+### Headless Operation
+
+LX is designed to support headless operation. A typical workflow is to first use the full LX Studio application on a desktop machine to design and program your lighting effects. Then, for permanent installation, you can run your project file from a headless environment. This is often done using a [Raspberry Pi](https://www.raspberrypi.org/).
+
+* [[Raspberry Pi Guide]]
+
 ### Learn More
 
 For a deeper dive into the library structure, consult the [Javadoc API reference &rarr;](http://lx.studio/api/)
