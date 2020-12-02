@@ -10,7 +10,7 @@ If you are operating on a network where it is possible that some of your etherne
 
 You may wish to edit the following kernel parameters to change these settings persistently.
 
-As the `root` user or via `sudo`, edit the file `/etc/sysconf.d/local.conf`. You may need to create this file if it does not already exist.
+As the `root` user or via `sudo`, edit the file `/etc/sysconf.d/local.conf`. You may need to create this file if it does not already exist. If running on Stretch, this file may instead be found at `/etc/sysctl.conf`.
 
 Add or edit the following line, which will set the maximum number of bytes that will be queued with unresolved destination addresses:
 
