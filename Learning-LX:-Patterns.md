@@ -42,7 +42,7 @@ Note that the `colors` array is owned by this pattern object. At the time `run` 
 
 ### Parameters and Modulators
 
-A pattern may expose parameters to give expose control of its behaviors to the user. As well as using modulators to help generate changing values over time. These should be added as fields to the class and registered in the constructor.
+A pattern may expose [[parameters|Learning LX: Parameters]] to give expose control of its behaviors to the user. As well as using [[modulators|Learning LX: Modulators]] to help generate changing values over time. These should be added as fields to the class and registered in the constructor.
 
 ```java
 public class ExamplePattern extends LXPattern {
