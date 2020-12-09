@@ -6,7 +6,9 @@ LX is a simple but powerful framework for developing real-time, point-based anim
 
 * [[Modulators|Learning LX: Modulators]]: values which change over time, either algorithmically or based upon some other data
 
-* [[Components|Learning LX: Components]]: an object in the system which utilizes a set of parameters and modulators to perform some task, e.g. an animation pattern
+* [[Patterns|Learning LX: Patterns]]: a visual pattern, which generates an animation buffer in real-time
+
+* [[Effects|Learning LX: Effects]]: a visual effect, which performs a mutation on an existing animation buffer
 
 ### Mapping fixtures and outputs
 
