@@ -8,7 +8,7 @@ Here is example syntax indicating all possible fields. Fields are described in g
 {
   "label": "Custom",
 
-  "modelKeys": [ "custom", "another" ],
+  "tags": [ "custom", "another" ],
 
   "parameters": {
     "intParam": {
@@ -94,9 +94,9 @@ Here is example syntax indicating all possible fields. Fields are described in g
 
 * `label` - this optional string field supplies a default label that will be displayed for any new instantiation of this fixture type
 
-* `modelKeys` - an optional array of string identifiers that can be used to query this type of fixture in the LXModel hierarchy.
+* `tags` - an optional array of string identifiers that can be used to query this type of fixture in the LXModel hierarchy.
 
-* `modelKey` - an optional single string identifier, same as `modelKeys` but one string value instead of an array
+* `tag` - an optional single string identifier, same as `tags` but one string value instead of an array
 
 ## Parameters
 
@@ -136,7 +136,7 @@ The `strips` field holds an array of strips that are part of this fixture. Each 
 * `z`: float Z-coordinate of the start of the strip
 * `numPoints`: integer number of points in the strip
 * `spacing`: float spacing between points in the strip
-* `modelKey`/`modelKeys`: optional string identifier keys for this strip
+* `tag`/`tags`: optional string identifier tags for this strip
 * `meta`: an optional JSON dictionary of string key-value pairs passed to the model
 * `output`/`outputs`: optional outputs may be specified here
 
@@ -160,7 +160,7 @@ The `arcs` field holds an array of arcs that are part of this fixture. Each arc 
 * `mode`: one of `center` or `origin` which specifies whether the given position is the center of the arc, or its first point
 * `numPoints`: integer number of points in the arc
 * `degrees`: float number of degrees the arc rotates around
-* `modelKey`/`modelKeys`: optional string identifier keys for this arc
+* `tag`/`tags`: optional string identifier keys for this arc
 * `meta`: an optional JSON dictionary of string key-value pairs passed to the model
 * `output`/`outputs`: optional outputs may be specified here
 
@@ -189,7 +189,7 @@ Under the `children` field, a JSON fixture may contain and reference an array of
 * `pitch`: Rotation about the horizontal axis in degrees, relative to parent
 * `roll`: Rotation about the depth axis in degrees, relative to parent
 * `scale`: Optional float to scale the whole child fixture by some factor
-* `modelKey`/`modelKeys`: optional string identifier keys for this arc
+* `tag`/`tags`: optional string identifier keys for this arc
 * `meta`: an optional JSON dictionary of string key-value pairs passed to the model
 * `output`/`outputs`: optional outputs may be specified here
 
