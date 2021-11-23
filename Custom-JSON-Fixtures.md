@@ -198,7 +198,7 @@ The JSON fixture may define a number of output packets/protocols under the `outp
 
 * `protocol`: Required string, one of the following:
   * `artnet`/`artdmx`: an Art-Net DMX packet
-  * `artsync`: an ArtSync packet, with no payload
+  * `artsync`: an ArtSync packet, with no payload (sent after all normal packets)
   * `sacn`/`e131`: Streaming ACN E1.31
   * `ddp`: Distributed Display Protocol [http://www.3waylabs.com/ddp/](http://www.3waylabs.com/ddp/)
   * `opc`: Open Pixel Control [http://openpixelcontrol.org/](http://openpixelcontrol.org/)
