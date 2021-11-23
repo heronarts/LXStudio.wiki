@@ -212,7 +212,7 @@ The JSON fixture may define a number of output packets/protocols under the `outp
 
 * `universe`: DMX universe, only when using the `artnet` or `sacn` protocol
 * `dataOffset`: Data offset, only when using the `ddp` protocol
-* `channel`: OPC channel when using the `opc` protocol, otherwise DMX channel for ArtNet/SACN/KiNET
+* `channel`: OPC channel when using the `opc` protocol, otherwise DMX channel for `artnet`/`sacn`/`kinet`
 * `offset`: OPC offset, when using `opc` protocol
 * `kinetPort`: KiNET port number, only when using the `kinet` protocol
 
