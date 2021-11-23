@@ -67,6 +67,7 @@ Here is example syntax indicating all possible fields. Fields are described in g
   "outputs": [
     {
       "protocol": "artnet",
+      "universe": 0,
       "host": "127.0.0.1",
       "start": 0, "num": 100
     },
