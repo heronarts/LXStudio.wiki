@@ -34,7 +34,7 @@ Here is example syntax indicating all possible fields. Fields are described in g
   },
 
   "components": [
-    { "type": "points", coords: [ { "x": 0, "y": 0, "z": 0 } ] },
+    { "type": "points", "coords": [ { "x": 0, "y": 0, "z": 0 } ] },
 
     { "type": "strip":
       "x": 0, "y": 0, "z": 0,
