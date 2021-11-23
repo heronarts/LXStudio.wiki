@@ -33,41 +33,35 @@ Here is example syntax indicating all possible fields. Fields are described in g
     }
   },
 
-  "points": [
-    { "x": 0, "y":0, "z": 0 }
-  ],
+  "components": [
+    { "type": "points", coords: [ { "x": 0, "y": 0, "z": 0 } ] },
 
-  "strips": [
-    {
-      "x": 0, "y": 0, "z": 0, "numPoints": 40, "spacing": 10,
-      "yaw": 45, "pitch": 45, "roll": 45
-    },
-    {
-      "x": 0, "y": 0, "z": 0, "numPoints": 50, "spacing": 20,
-      "direction": { "x": 1, "y": -1, "z": 0.5 }
-    }
-  ],
+    { "type": "strip":
+      "x": 0, "y": 0, "z": 0,
+      "numPoints": 40, "spacing": 10, "yaw": 45, "pitch": 45, "roll": 45 },
 
-  "arcs": [
-    {
+    { "type": "strip",
+      "x": 0, "y": 0, "z": 0,
+      "numPoints": 50, "spacing": 20,
+      "direction": { "x": 1, "y": -1, "z": 0.5 } },
+
+    { "type": "arc", 
       "x": 0, "y": 0, "z": 0,
       "mode": "center", "radius": 100, "degrees": 90,
-      "yaw": 0, "pitch": 0, "roll": 0
-    },
-    {
+      "yaw": 0, "pitch": 0, "roll": 0 },
+
+    { "type": "arc",
       "x": 0, "y": 0, "z": 0,
       "mode": "origin", "radius": 100, "degrees": 90,
-      "direction": { "x": 3, "y": 1, "z": -1 }
-    },
-    {
+      "direction": { "x": 3, "y": 1, "z": -1 } },
+
+    { "type": "arc",
       "x": 0, "y": 0, "z": 0,
       "mode": "origin", "radius": 100, "degrees": 90,
       "normal": { "x": 3, "y": 1, "z": -1 }
-    }
-  ],
+    },
 
-  "children": [
-    { "type": "child.lxf", "x": 10, "yaw": "90", "childStringParameter": "${stringParam}" }
+    { "type": "ChildJSON", "x": 10, "yaw": "90", "childStringParameter": "${stringParam}" }
   ],
 
   "outputs": [
@@ -117,19 +111,21 @@ The keys in this JSON dictionary can be referenced via the syntax `"${varKey}"`,
 
 Basic mathematical operators `+`,`-`,`*`,`/` are available to form simple expressions for integer and floating point values.
 
-## Geometry
+## Components
+
+Components of the custom fixture are enumerated in a JSON array under the `components` key. Each component element is a JSON dictionary which indicates its type in the `type` field.
 
 ### Points
 
-The `points` field holds an array of individual points that are part of this fixture, if it has any. Each point has the following fields:
+A component of type `points` field holds an array of individual points. Coordinates are stored in the `coords` fields, an array of dictionaries specifying:
 
 * `x`: float X-coordinate of the point
 * `y`: float Y-coordinate of the point
 * `z`: float Z-coordinate of the point
 
-### Strips
+### Strip
 
-The `strips` field holds an array of strips that are part of this fixture. Each strip has the following fields:
+A component of type `strip` has the following fields:
 
 * `x`: float X-coordinate of the start of the strip
 * `y`: float Y-coordinate of the start of the strip
@@ -150,9 +146,9 @@ Alternatively, the strip may be rotated in space geometrically:
 * `pitch`: Rotation about the horizontal axis in degrees
 * `roll`: Rotation about the depth axis in degrees
 
-### Arcs
+### Arc
 
-The `arcs` field holds an array of arcs that are part of this fixture. Each arc has the following fields:
+A component of type `arc` has the following fields:
 
 * `x`: float X-coordinate of the start of the strip
 * `y`: float Y-coordinate of the start of the strip
@@ -175,9 +171,9 @@ Alternatively, the arc may be rotated in space geometrically, similar to a strip
 * `pitch`: Rotation about the horizontal axis in degrees
 * `roll`: Rotation about the depth axis in degrees
 
-### Children
+### LXF children
 
-Under the `children` field, a JSON fixture may contain and reference an array of other child JSON fixtures. Each of these child objects is a JSON dictionary with the following fields.
+A JSON fixture may contain and reference other child JSON fixtures. Each of these child objects is a JSON dictionary with the following fields.
 
 * `type`: string which refers to the name of the child `.lxf` file
   * e.g. `"child"` would be used to reference `Fixtures/child.lxf`
@@ -197,7 +193,7 @@ If the child fixture defines any custom parameters, those values may be specifie
 
 ## Outputs
 
-The JSON fixture may define a number of output packets/protocols under the `outputs` JSON array. If only a single packet is needed, then this may be supplied on the `output` field.
+The JSON fixture may define a number of output packets/protocols under the `outputs` JSON array. If only a single packet is needed, then this may be supplied on the `output` field. Output JSON elements may also be attached directly to a single component child of the fixture.
 
 * `protocol`: Required string, one of the following:
   * `artnet`/`artdmx`: an Art-Net DMX packet
@@ -215,7 +211,8 @@ The JSON fixture may define a number of output packets/protocols under the `outp
 
 * `universe`: DMX universe, only when using the `artnet` or `sacn` protocol
 * `dataOffset`: Data offset, only when using the `ddp` protocol
-* `channel`: OPC channel, only when using the `opc` procotol
+* `channel`: OPC channel when using the `opc` protocol, otherwise DMX channel for ArtNet/SACN/KiNET
+* `offset`: OPC offset, when using `opc` protocol
 * `kinetPort`: KiNET port number, only when using the `kinet` protocol
 
 ### Indexing
@@ -235,7 +232,7 @@ Note that `output`/`outputs` may be specified at the top level, or directly on s
 
 Optional string key-value pair metadata may be passed to the model. This can be queried by animation code using the `meta(String key)` method of the `LXModel` class.
 
-Metadata may be supplied at the top-level, or attached directly to any sub-fixture definition (whether a strip, arc, or child).
+Metadata may be supplied at the top-level, or attached directly to any sub-fixture definition (whether a strip, arc, or child), using the `meta` key.
 
 
 
