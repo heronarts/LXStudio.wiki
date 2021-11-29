@@ -89,7 +89,7 @@ Here is example syntax indicating all possible fields. Fields are described in g
 
 * `label` - this optional string field supplies a default label that will be displayed for any new instantiation of this fixture type
 
-* `tags` - an optional array of string identifiers that can be used to query this type of fixture in the LXModel hierarchy.
+* `tags` - an optional array of string identifiers that can be used to query this type of fixture in the LXModel hierarchy, tags may only contain the characters [A-Za-z0-9_.-]
 
 * `tag` - an optional single string identifier, same as `tags` but one string value instead of an array
 
