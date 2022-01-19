@@ -112,6 +112,8 @@ The keys in this JSON dictionary can be referenced via the syntax `"${varKey}"`,
 
 Basic mathematical operators `+`,`-`,`*`,`/` are available to form simple expressions for integer and floating point values.
 
+In the case of boolean expressions, the operators `&`,`|`,`!` are available for logical AND, OR, NOT.
+
 ## Components
 
 Components of the custom fixture are enumerated in a JSON array under the `components` key. Each component element is a JSON dictionary which indicates its type in the `type` field.
@@ -207,6 +209,7 @@ The JSON fixture may define a number of output packets/protocols under the `outp
 * `host`: String hostname for the destination
 * `port`: Optional port number if overriding the protocol default
 * `byteOrder`: Byte order of pixel data, a three or four character string containing `rgb` and optionally `w` 
+* `enabled`: Optional boolean enabled flag, defaults to true when not present
 
 ### Protocol Specific Fields
 
