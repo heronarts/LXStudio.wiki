@@ -210,6 +210,7 @@ The JSON fixture may define a number of output packets/protocols under the `outp
 * `port`: Optional port number if overriding the protocol default
 * `byteOrder`: Byte order of pixel data, a three or four character string containing `rgb` and optionally `w` 
 * `enabled`: Optional boolean enabled flag, defaults to true when not present
+* `fps`: Optional value to set a FPS limit for any packets derived from this output (0-300), if not specified the default engine rate is used
 
 ### Protocol Specific Fields
 
