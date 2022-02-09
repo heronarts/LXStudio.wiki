@@ -5,22 +5,21 @@ The best place to add parameters to your project are as parameters on the custom
 Define a class which extends from `LXComponent` and register its parameters. You may optionally add the `LXOscComponent` interface if you want your component to be able to receive OSC control via the normal LX engine.
 
 ```java
-  public static class MyComponent extends LXComponent implements LXOscComponent {
+public class MyComponent extends LXComponent implements LXOscComponent {
 
-    public final BoundedParameter param1 =
-      new BoundedParameter("p1", 0)
-      .setDescription("A global parameter that does something");
+  public final BoundedParameter param1 =
+    new BoundedParameter("p1", 0)
+    .setDescription("A global parameter that does something");
 
-    public final BoundedParameter param2 =
-      new BoundedParameter("p2", 0)
-      .setDescription("A global parameter that does something else");
+  public final BoundedParameter param2 =
+    new BoundedParameter("p2", 0)
+    .setDescription("A global parameter that does something else");
 
-    public MyComponent(LX lx) {
-      super(lx);
-      addParameter("param1", this.param1);
-      addParameter("param2", this.param2);
-    }
+  public MyComponent(LX lx) {
+    super(lx);
+    addParameter("param1", this.param1);     addParameter("param2", this.param2);
   }
+}
 ```
 
 ## Initialize the Component
@@ -37,19 +36,22 @@ Define a class which extends from `LXComponent` and register its parameters. You
   }
 ```
 
-## Define and Initialize UI class
+## Define a UI class
 
 ```java
-public static class UIMyComponent extends UICollapsibleSection {
-    public UIMyComponent(LXStudio.UI ui, MyComponent myComponent) {
-      super(ui, 0, 0, ui.leftPane.global.getContentWidth(), 80);
-      setTitle("MY COMPONENT");
+public class UIMyComponent extends UICollapsibleSection {
+  public UIMyComponent(LXStudio.UI ui, MyComponent myComponent) {
+    super(ui, 0, 0, ui.leftPane.global.getContentWidth(), 80);
+    setTitle("MY COMPONENT");
 
-      new UIKnob(0, 0, myComponent.param1).addToContainer(this);
-      new UIKnob(40, 0, myComponent.param2).addToContainer(this);
-    }
+    new UIKnob(0, 0, myComponent.param1).addToContainer(this);
+    new UIKnob(40, 0, myComponent.param2).addToContainer(this);
   }
+}
+```
+## Instantiate the UI class
 
+```java
   public void onUIReady(LXStudio lx, LXStudio.UI ui) {
     // Instantiate the UI object and add it to the global section
     new UIMyComponent(ui, this.myComponent).addToContainer(ui.leftPane.global);
