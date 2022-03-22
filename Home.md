@@ -22,6 +22,8 @@ LX includes a dynamic system for defining a lighting structure as a collection o
 
 * [[Global Parameters|Tutorial: Global Parameters]]: Adding a global component with UI for custom parameters
 
+* [[Global Parameters|Tutorial: Custom Device UI]]: Adding a custom UI to a pattern or effect
+
 * [[Custom OSC Listeners|Tutorial: Custom OSC]]: Writing code to handle custom OSC messages
 
 * [[Tempo-Based Effects|Tutorial: Tempo]]: Writing time-synced routines based upon musical tempo
