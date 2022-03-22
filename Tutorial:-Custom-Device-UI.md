@@ -4,7 +4,7 @@ By default, all LX pattern and effect devices will have a generic UI constructed
 
 Any device class which implements the `UIDeviceControls<>` interface will have a method invoked to construct the controls for this device in the bottom pane of the LX Studio UI. Reference the example below.
 
-Many useful helper methods are available in the [UIDeviceControls](http://lx.studio/api/heronarts/lx/studio/ui/device/UIDeviceControls.html) class.
+Many useful helper methods are available in the [UIDeviceControls](http://lx.studio/api/heronarts/lx/studio/ui/device/UIDeviceControls.html) interface.
 
 ```java
 public class AppPatternWithUI extends LXPattern implements UIDeviceControls<AppPatternWithUI> {
@@ -34,7 +34,11 @@ public class AppPatternWithUI extends LXPattern implements UIDeviceControls<AppP
       colors[p.index] = LXColor.hsb(240, 100, 100);
     }
   }
+```
 
+The key method is the `buildDeviceControls` method:
+
+```java
   /**
    * Implement this method from the UIDeviceControls interface to build a custom UI for
    * your pattern device, rather than relying upon the in-built default UI.
