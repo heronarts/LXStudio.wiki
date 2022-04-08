@@ -10,7 +10,7 @@ The global tempo is represented by the [Tempo](http://lx.studio/api/heronarts/lx
 
 ```lx.tempo.beatCount()``` returns an integer with the number of beats that have elapsed since the metronome was last triggered. This is useful for patterns that want to perform some evolving action, based upon elapsed musical time.
 
-```lx.tempo.ramp()``` returns a double value which indicates the fraction of a beat that has elapsed since the previous beat. This value is bounded between 0-1 and forms a smooth linear ramp on each cycle of the beat.
+```lx.tempo.basis()``` returns a double value which indicates the fraction of a beat that has elapsed since the previous beat. This value is bounded between 0-1 and forms a smooth linear ramp on each cycle of the beat.
 
 ```lx.tempo.measure()``` is similar to the ```beat()``` method, but returns the boolean value of true only once every measure has completed, based upon the number of beats per measure stored in the ```lx.tempo.beatsPerMeasure``` parameter.
 
