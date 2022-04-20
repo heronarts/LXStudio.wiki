@@ -26,7 +26,7 @@ LX includes a dynamic system for defining a lighting structure as a collection o
 
 * [[Custom OSC Listeners|Tutorial: Custom OSC]]: Writing code to handle custom OSC messages
 
-* [[Tempo-Based Effects|Tutorial: Tempo + Sound]]: Writing time-synced routines based upon musical tempo
+* [[Tempo + Sound-Based Effects|Tutorial: Tempo + Sound]]: Writing time-synced routines based upon musical information
 
 ### Headless Operation
 
