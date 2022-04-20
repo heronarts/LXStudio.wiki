@@ -1,17 +1,48 @@
 ## Overview
 
-LX offers a number of ways to create time-synced effects based upon a musical tempo. This can be done either via custom code or by using LX's parameter and trigger modulation systems.
+LX offers a number of ways to create time-synced effects based upon a musical information. This can be done either via custom code, by using LX's parameter and trigger modulation systems, or by responding to incoming audio data.
+
+## Synchronizing to Tempo
+
+Tempo can be thought of as the rate of regular divisions underlying a piece of music. A tempo is analogous to a metronome because the beats it represents will be steady even if a live musician (or live audio feed) deviates from it temporarily.
+
+Within LX, the global tempo is represented by the [Tempo](http://lx.studio/api/heronarts/lx/Tempo.html) object. This is accessible to pattern and effect code via `lx.engine.tempo`. Its clock can be controlled internally, synced to an external Midi clock, or synced via OSC messages. The internal clock source can be set either by direct numeric value, or manually tapped and adjusted.
 
 ## The Tempo Object
 
-The global tempo is represented by the [Tempo](http://lx.studio/api/heronarts/lx/Tempo.html) object, accessible to all pattern and effect code via ```lx.engine.tempo```. This object exposes a few basic methods that may be queried to determine the current beat.
+The `lx.engine.tempo` object holds:
 
-```lx.engine.tempo.beat()``` returns a boolean that will be true if the metronome just clicked on a new beat in this iteration of the run-loop. This is a useful way for patterns to trigger some action on the start of every beat.
+* `tempo.bpm` and `tempo.period`
 
-```lx.engine.tempo.beatCount()``` returns an integer with the number of beats that have elapsed since the metronome was last triggered. This is useful for patterns that want to perform some evolving action, based upon elapsed musical time.
+  The frequency (in Beats Per Minute, AKA “BPM”) and a corresponding period, typically measured in milliseconds per beat.
 
-```lx.engine.tempo.basis()``` returns a double value which indicates the fraction of a beat that has elapsed since the previous beat. This value is bounded between 0-1 and forms a smooth linear ramp on each cycle of the beat.
+* `tempo.basis()`
+  
+  The fraction (percentage) we are into the current beat as a double in [0→1]. This is called the `basis`. If we're halfway between beats, `basis()` returns 0.5. Think of it like a progress bar. The resulting 0→1 ramp is a useful field to consume as the primary way to sync patterns to beats. Use it as you would a SawLFO modulator with outputs from zero to one every beat. For instance, if you want a dot to move from left to right once per beat, set its fractional position directly to this value.
 
-```lx.engine.tempo.measure()``` is similar to the ```beat()``` method, but returns the boolean value of true only once every measure has completed, based upon the number of beats per measure stored in the ```lx.engine.tempo.beatsPerMeasure``` parameter.
+  You can also retrieve a sawtooth ramp for longer periods, such as a four beat measure. Since four beats is called a whole note, this is retrieved with: `lx.engine.tempo.getBasis(Tempo.Division.WHOLE)` - `getBasis()` may be called with any `Tempo.Division` argument.
 
-Pattern code may query these methods in combination to perform custom time-based calculations.
+* `tempo.beatCount()`
+
+  Returns an integer with the number of beats that have elapsed since the metronome was last triggered. This is useful for patterns that want to perform some evolving action, based upon elapsed musical time. Note the 0-indexing of the current beat number since it was reset. In music we typically count "1-2-3-4, 1-2-3-4"; but `beatCount()` counts incrementally "0-1-2-3-4-5-6-7-etc." from `0` without looping.
+
+  The `beatCount()` is zeroed on external clock trigger events, as well as when you tap manually in LX Studio to set the internal tempo's BPM. This is why tapping out 5 beats is suggested (count "1-2-3-4-1" in your mind). It aligns your patterns to the beat and measure. If the rate seems off, wait at least 2 seconds and try tapping again. If it's only slightly off, you can nudge it into phase similar to how a DJ sometimes physically nudges rotating records. DJs learn that sensing a frequent need for a nudge forward is a hint that the rotation speed (tempo) is too slow.
+
+* `tempo.getCompositeBasis()`
+
+  This useful quantity combines the `beatCount()` and `basis()`. For example, assuming a typical 4 beat measure, when `getCompositeBasis()` is `7.5`, we are halfway through the last quarter note of the second measure. 
+
+* Methods to signal that the current frame we’re composing (in a Pattern's `run()`) is the one that is immediately following a beat or measure (so effectively, it's on-beat).
+    * `tempo.beat()`
+      
+      Returns a boolean that will be true if the metronome just clicked on a new beat in this iteration of the run-loop. This is a useful way for patterns to trigger some action on the start of every beat.
+    * `tempo.measure()`
+
+      Similar to the `beat()` method, but returns the boolean value of true only once every measure has completed, based upon the number of beats per measure stored in the `tempo.beatsPerMeasure` parameter.
+
+  Alternatively, you can register tempo listeners that implement onBeat(tempo, beatInMeasure) or onMeasure(tempo).
+
+  This is useful for triggering something that animates at a speed independent of tempo. If you're new to writing animations, first try using the `basis()`, fractional values between zero and one.
+
+Pattern code may query any of the above methods in combination to perform custom time-based calculations.
+
