@@ -8,6 +8,27 @@ Tempo can be thought of as the rate of regular divisions underlying a piece of m
 
 Within LX, the global tempo is represented by the [Tempo](http://lx.studio/api/heronarts/lx/Tempo.html) object. This is accessible to pattern and effect code via `lx.engine.tempo`. Its clock can be controlled internally, synced to an external Midi clock, or synced via OSC messages. The internal clock source can be set either by direct numeric value, or manually tapped and adjusted.
 
+### Setting the Clock Source
+
+[[/media/LXStudio-TempoControl.png|width=192px|Tempo Control]]
+
+The Tempo clock source can be set via the global Tempo control in the top bar. From left to right the controls are:
+
+* `tempo.clockSource` - how clock is generated
+  * `Int` - internal clock, generated based upon fixed BPM value
+  * `Midi` - clock will be derived from incoming Midi data for any device with `Sync` activated
+  * `Osc` - clock will be derived from incoming OSC messages
+    * `/lx/tempo/beat` - OSC message that triggers a beat, with an optional integer argument for the human-indexed beat-count
+    * `/lx/tempo/setBPM` - OSC message that takes a floating point argument with a BPM
+
+* `tempo.tap` - learns the tempo by timing the gaps between successive taps, the tempo will be updated after 4 or more taps in a row, and the `beatCount` is reset to 0 on each tap. The counter resets after 2 seconds of no taps
+
+* `tempo.bpm` - raw data input field to specify BPM manually
+
+* `tempo.nudgeDown`/`tempo.nudgeUp` - hold down these buttons to temporarily shift the BPM down or up in order to adjust alignment without changing the BPM itself
+
+* `tempo.enabled` - clicking turns on or off tempo trigger messages, which are fired by the `BooleanParameter` `tempo.trigger` on every beat, may be used as a trigger modulation source
+
 ## The Tempo Object
 
 The `lx.engine.tempo` object holds:
