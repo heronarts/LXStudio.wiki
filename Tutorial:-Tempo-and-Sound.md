@@ -10,26 +10,30 @@ Within LX, the global tempo is represented by the [Tempo](http://lx.studio/api/h
 
 ### Setting the Clock Source
 
+The Tempo clock source can be set via the global Tempo control in the top bar. 
+
 [[/media/LXStudio-TempoControl.png|width=192px|Tempo Control]]
 
-The Tempo clock source can be set via the global Tempo control in the top bar. From left to right the controls are:
+From left to right the controls are:
 
 * `tempo.clockSource` - how clock is generated
   * `Int` - internal clock, generated based upon fixed BPM value
-  * `Midi` - clock will be derived from incoming Midi data for any device with `Sync` activated
+  * `Midi` - clock will be derived from incoming Midi data for any device with `Sync` activated (using the metronome icon in the MIDI INPUT section)
+     
+     [[/media/LXStudio-Midi-Sync.png|width=222px|Midi Sync]]
   * `Osc` - clock will be derived from incoming OSC messages
     * `/lx/tempo/beat` - OSC message that triggers a beat, with an optional integer argument for the human-indexed beat-count
     * `/lx/tempo/setBPM` - OSC message that takes a floating point argument with a BPM
 
-* `tempo.tap` - learns the tempo by timing the gaps between successive taps, the tempo will be updated after 4 or more taps in a row, and the `beatCount` is reset to 0 on each tap. The counter resets after 2 seconds of no taps
+* `TAP` - `tempo.tap` - learns the tempo by timing the gaps between successive taps, the tempo will be updated after 4 or more taps in a row, and the `beatCount` is reset to 0 on each tap. The counter resets after 2 seconds of no taps
 
-* `tempo.bpm` - raw data input field to specify BPM manually
+* `120.00` - `tempo.bpm` - raw data input field to specify BPM manually
 
-* `tempo.nudgeDown`/`tempo.nudgeUp` - hold down these buttons to temporarily shift the BPM down or up in order to adjust alignment without changing the BPM itself
+* `<`/`>` - `tempo.nudgeDown`/`tempo.nudgeUp` - hold down these buttons to temporarily shift the BPM down or up in order to adjust alignment without changing the BPM itself
 
 * `tempo.enabled` - clicking turns on or off tempo trigger messages, which are fired by the `BooleanParameter` `tempo.trigger` on every beat, may be used as a trigger modulation source
 
-## The Tempo Object
+### The Tempo Object
 
 The `lx.engine.tempo` object holds:
 
@@ -67,3 +71,22 @@ The `lx.engine.tempo` object holds:
 
 Pattern code may query any of the above methods in combination to perform custom time-based calculations.
 
+### Using Synced Modulators
+
+Many of the core LX [[Modulators|Learning LX: Modulators]] extend from the `LXPeriodicModulator` which offers tempo synchronization options. Rather than passing a fixed `period`, these modulators may be configured to automatically follow tempo divisions. Among others, this applies to `SawLFO`, `SinLFO`, `TriangleLFO`, `SquareLFO`, and `Click`.
+
+All `LXPeriodicModulator` instances offer the following parameters:
+
+* `tempoSync` - Whether this modulator syncs to a tempo
+* `tempoDivision` - Enum value of type `Tempo.Division`, which specifies the musical time-value
+* `tempoLock` - Whether the modulator is locked in phase alignment with the absolute tempo clock, or allowed to start/stop freely
+* `period` - A manually specified period, only used when `tempoSync` is off
+
+An `LXPeriodicModulator` behaves as follows under their various tempo-aware settings:
+
+* If `tempoSync` is off, loop through the modulator at once every `period` ms, likely out of sync with the global tempo. `tempoDivision` and `tempoLock` are ignored.
+
+* If `tempoSync` is on, ignore `period`, (instead it comes from lx.engine.tempo) and:
+
+  * If `tempoLock` is off, loop through the modulator at the global Tempo’s rate scaled by the `tempoDivision`. For example, if the division is `Tempo.Division.WHOLE`, the modulator will loop every four beats. Since `tempoLock` is off, this loop is possibly out of phase with the global `lx.engine.tempo`'s beat and measure.
+  * If `tempoLock` is on, do the above in sync with the global tempo’s frequency AND phase by aligning the start of the modulator to the start of the beat. If using a longer division such as `Tempo.Division.WHOLE`, it will also be synchronized to the start of the measure via the Tempo's `beatCount()`.
