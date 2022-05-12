@@ -57,3 +57,42 @@ The key method is the `buildDeviceControls` method:
 
 }
 ```
+
+## Horizontal Containers
+
+If you need more elements than can fit in a single column, elements can be placed in rows using a horizontal container.
+
+```java
+import heronarts.p4lx.ui.UI2dContainer;
+import heronarts.p4lx.ui.component.UIKnob;
+
+// ...
+
+  @Override
+  public void buildDeviceControls(UI ui, UIDevice uiDevice, AppPatternWithUI pattern) {
+    uiDevice.setContentWidth(COL_WIDTH * 3);
+    addColumn(uiDevice, COL_WIDTH * 3,
+      UI2dContainer.newHorizontalContainer(UIKnob.HEIGHT, 0,
+        new UIKnob(pattern.knob1),
+        new UIKnob(pattern.knob2),
+        new UIKnob(pattern.knob3),
+        new UIKnob(pattern.knob4)
+      ),
+      UI2dContainer.newHorizontalContainer(UIKnob.HEIGHT, 0,
+        new UIKnob(pattern.knob5), 
+        new UIKnob(pattern.knob6)
+      )
+    );
+  }
+```
+
+Don't forget to register these in the constructor, otherwise they won't be mappable.
+
+```java
+  public AppPatternWithUI(LX lx) {
+    super(lx);
+    addParameter("knob1", this.knob1);
+    addParameter("knob2", this.knob2);
+    ...
+  }
+```
