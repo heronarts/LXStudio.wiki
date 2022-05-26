@@ -114,7 +114,28 @@ The response of the meters may be customized using the following controls:
 
 To map audio as a modulation source, click the modulation mapping button in the right-pane Modulation section, then choose either the global level meter or one of the individual frequency bands. Both the global meter and the bands will be highlighted in green, indicating that they are valid mapping sources.
 
-[[/media/LXStudio-Global-Audio-Mapping.png|width=184px|Audio Mapping]]
+[[/media/LXStudio-Global-Audio-Mapping.png|width=189px|Audio Mapping]]
 
 Custom audio patterns and effects may also access these meter levels directly in code, using the fields `lx.engine.audio.meter` and `lx.engine.audio.meter.bands`.
 
+### Detecting Transients with Frequency Analysis
+
+For more precise response to musical information, the Beat Detect modulation device may be used. This may be added in the global modulation section in the right-pane, or to an individual device's modulation section.
+
+[[/media/LXStudio-Audio-BeatDetect.png|width=227px|Beat Detection]]
+
+This modulation device is similar to the graphic meter, with additional controls to focus on a limited range of frequency bands. The controls from the audio section are replicated here, as well as the following additional controls:
+
+* `Min` - `beat.minFreq` - Minimum frequency the device responds to
+
+* `Max` - `beat.maxFreq` - Maximum frequency the device responds to
+
+* `Threshold` - `beat.threshold` - Sets the threshold level at which a beat is detected. When the average signal level in the monitored range surpasses this level, a beat event is triggered.
+
+* `Floor` - `beat.floor` - Sets a floor value which the audio must drop beneath for a second beat event to fire. This value represents a fraction of the threshold value. For example, if threshold is set to `0.8` and floor is set to `0.5`, a beat event will fire when the signal surpasses `0.8`. The device will then wait for the signal level to drop below `0.4` (which is `threshold * floor`) before it will fire another event.
+
+* `Decay` - `beat.decay` - When a beat event is detected, the modulator's output value jumps up to `1` and will then drop back down to `0` over the amount of time specified by the decay parameter.
+
+The device has two outputs which may be used as modulation sources. The main output (meter furthest on the right) outputs the detected beat events. This may also be used as a trigger modulation source.
+
+Alternately, the audio meter on the left displays the ongoing average level of the frequency bands being inspected.
