@@ -90,3 +90,31 @@ An `LXPeriodicModulator` behaves as follows under their various tempo-aware sett
 
   * If `tempoLock` is off, loop through the modulator at the global Tempo’s rate scaled by the `tempoDivision`. For example, if the division is `Tempo.Division.WHOLE`, the modulator will loop every four beats. Since `tempoLock` is off, this loop is possibly out of phase with the global `lx.engine.tempo`'s beat and measure.
   * If `tempoLock` is on, do the above in sync with the global tempo’s frequency AND phase by aligning the start of the modulator to the start of the beat. If using a longer division such as `Tempo.Division.WHOLE`, it will also be synchronized to the start of the measure via the Tempo's `beatCount()`.
+
+## Reacting to Real-Time Audio
+
+While using tempo information is an excellent technique for visualizing musical information, raw audio reactivity is another useful technique for material which may or may not conform to any tempo grid.
+
+Audio can be easily used as a modulation source in LX via the modulation system. Audio input can be enabled via the Audio section in the Global controls section on the left-pane.
+
+[[/media/LXStudio-Global-Audio.png|width=184px|Audio Control]]
+
+When the Audio Input is enabled, the control shows real-time audio level metering (`lx.audio.meter`), as well as individual frequency-band meters (`lx.audio.meter.bands`) along with smoothing controls.
+
+The response of the meters may be customized using the following controls:
+* `audio.meter.gain` - how much gain is applied to the input signal
+
+* `audio.meter.range` - the total range of the meter in dB
+
+* `audio.meter.attack` - determines how quickly the meter responds to new signal
+
+* `audio.meter.release` - determines how quickly the meter falls off after signal goes away
+
+* `audio.meter.slope` - determines how much the response curve slopes as octaves increase. For most modern music, the meter will show an "even" amount of energy across the spectrum with a slope of something like 3-6dB per octave
+
+To map audio as a modulation source, click the modulation mapping button in the right-pane Modulation section, then choose either the global level meter or one of the individual frequency bands. Both the global meter and the bands will be highlighted in green, indicating that they are valid mapping sources.
+
+[[/media/LXStudio-Global-Audio-Mapping.png|width=184px|Audio Mapping]]
+
+Custom audio patterns and effects may also access these meter levels directly in code, using the fields `lx.engine.audio.meter` and `lx.engine.audio.meter.bands`.
+
