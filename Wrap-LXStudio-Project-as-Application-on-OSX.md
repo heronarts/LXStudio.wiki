@@ -2,13 +2,13 @@
 
 In eclipse:
 For each of LX, GLX, and LXStudio, in order:
--Right-click LX project -> Maven -> Update Project
--Build -> Clean
--Right-click GLX project -> Maven -> Update Project
--Build -> Clean
--Right-click project -> Properties -> Java Build Path -> Source tab -> "GLX/src/main/resources" -> select "Excluded: **" and click Remove.
--Right-click LXStudio project -> Maven -> Update Project
--Build -> Clean
+* Right-click LX project -> Maven -> Update Project
+* Build -> Clean
+* Right-click GLX project -> Maven -> Update Project
+* Build -> Clean
+* Right-click project -> Properties -> Java Build Path -> Source tab -> "GLX/src/main/resources" -> select "Excluded: **" and click Remove.
+* Right-click LXStudio project -> Maven -> Update Project
+* Build -> Clean
 
 Select LXStudio project
 File -> Export...
@@ -36,8 +36,8 @@ In the same folder as your .jar add a file lx.sh:
 
 Confirm it's executable in Terminal:
 
-chmod a+x lx.sh
-./lx.sh
+`chmod a+x lx.sh`
+`./lx.sh`
 
 In Finder, right-click lx.sh.  Change "Open with" to Terminal.
 
