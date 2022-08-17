@@ -48,8 +48,8 @@ In Finder, right-click lx.sh.  Change "Open with" to Terminal.
 Open Script Editor, choose New Document
 
 `tell application "Terminal"`  
-	`activate`  
-	`do shell script "$HOME/lx.sh"`  
+`	activate`  
+`	do shell script "$HOME/lx.sh"`  
 `end tell`  
 
 File->Export:  
