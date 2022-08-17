@@ -1,4 +1,4 @@
-# Export project as .jar
+# Create an executable .jar
 
 ## Eclipse-specific export
 
@@ -26,9 +26,9 @@ Open Terminal
 
 Approve microphone access when prompted by OSX!  If previously denied you might be able to enable it from Settings>Security and Privacy>Microphone>Privacy tab> check Terminal.  If Terminal is not in the list you'll need to reset microphone permissions for all applications and start over.  
 
-# Wrap .jar as application
+# Wrap executable .jar with an application
 
-## Add bash file to launch .jar
+## Create a bash file to run .jar (and any other custom commands)
 
 In the same folder as your .jar add a file lx.sh:
 
@@ -45,7 +45,7 @@ Confirm it's executable in Terminal:
 
 In Finder, right-click lx.sh.  Change "Open with" to Terminal.
 
-## Add .app to call bash file
+## Create an application to run the bash file
 
 Open Script Editor, choose New Document
 
@@ -59,6 +59,8 @@ end tell
 File->Export:  
 As Application  
 None of the options checked  
+
+## Set Application to run on login
 
 Settings->Users and Groups->(click user)->Login Items  
 + Add new -> browse for application
