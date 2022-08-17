@@ -65,7 +65,13 @@ None of the options checked
 Settings->Users and Groups->(click user)->Login Items  
 + Add new -> browse for application
 
-## Save old .jars
+## Add the application to the dock
+
+...because that's where you want it.
+
+## Tips
+
+Save old .jar files:  
 
 Edit the .sh file to target a newly exported jar without recreating the app.  If you keep the old jars organized by date you can roll back if needed.
 
