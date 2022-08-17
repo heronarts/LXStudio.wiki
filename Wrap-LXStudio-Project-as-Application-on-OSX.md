@@ -13,10 +13,15 @@ For each of LX, GLX, and LXStudio, in order:
 * Build -> Clean
 
 Select LXStudio project
+
 File -> Export...
+
 Java\Runnable JAR file
+
 For Library Handling choose "Extract required libraries into generated JAR"
+
 Finish
+
 
 ## Test .jar from Terminal and approve microphone access
 
