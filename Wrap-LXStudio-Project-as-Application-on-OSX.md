@@ -1,7 +1,9 @@
 # Export project as .jar
 
-In eclipse:
+## Eclipse-specific export
+
 For each of LX, GLX, and LXStudio, in order:
+
 * Right-click LX project -> Maven -> Update Project
 * Build -> Clean
 * Right-click GLX project -> Maven -> Update Project
@@ -16,7 +18,7 @@ Java\Runnable JAR file
 For Library Handling choose "Extract required libraries into generated JAR"
 Finish
 
-# Test .jar from Terminal and approve microphone access
+## Test .jar from Terminal and approve microphone access
 
 Open Terminal
 
