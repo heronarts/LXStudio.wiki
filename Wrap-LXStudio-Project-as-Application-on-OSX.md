@@ -32,9 +32,11 @@ Approve microphone access when prompted by OSX!  If previously denied you might 
 
 In the same folder as your .jar add a file lx.sh:
 
-`#!/bin/bash`  
-`cd ~`  
-`java -XstartOnFirstThread -jar myLXStudioProject_2022-08-17a.jar`  
+```
+#!/bin/bash  
+cd ~  
+java -XstartOnFirstThread -jar myLXStudioProject_2022-08-17a.jar  
+```
 
 Confirm it's executable in Terminal:
 
@@ -47,10 +49,12 @@ In Finder, right-click lx.sh.  Change "Open with" to Terminal.
 
 Open Script Editor, choose New Document
 
-```tell application "Terminal"  
+```
+tell application "Terminal"  
 	activate  
-        do shell script "$HOME/lx.sh"  
-end tell```
+	do shell script "$HOME/lx.sh"  
+end tell
+```
 
 File->Export:  
 As Application  
