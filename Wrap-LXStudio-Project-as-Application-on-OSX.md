@@ -12,24 +12,19 @@ For each of LX, GLX, and LXStudio, in order:
 * Right-click LXStudio project -> Maven -> Update Project
 * Build -> Clean
 
-Select LXStudio project
-
-File -> Export...
-
-Java\Runnable JAR file
-
-For Library Handling choose "Extract required libraries into generated JAR"
-
-Finish
-
+Select LXStudio project  
+File -> Export...  
+Java\Runnable JAR file  
+For Library Handling choose "Extract required libraries into generated JAR"  
+Finish  
 
 ## Test .jar from Terminal and approve microphone access
 
-Open Terminal
+Open Terminal  
 
 `java -XstartOnFirstThread -jar myLXStudioProject_2022-08-17a.jar`
 
-Approve microphone access when prompted by OSX!  If previously denied you might be able to enable it from Settings>Security and Privacy>Microphone>Privacy tab> check Terminal.  If Terminal is not in the list you'll need to reset microphone permissions for all applications and start over.
+Approve microphone access when prompted by OSX!  If previously denied you might be able to enable it from Settings>Security and Privacy>Microphone>Privacy tab> check Terminal.  If Terminal is not in the list you'll need to reset microphone permissions for all applications and start over.  
 
 # Wrap .jar as application
 
@@ -52,16 +47,16 @@ In Finder, right-click lx.sh.  Change "Open with" to Terminal.
 
 Open Script Editor, choose New Document
 
-`tell application "Terminal"`
-	`activate`
-	`do shell script "$HOME/lx.sh"`
-`end tell`
+`tell application "Terminal"`  
+	`activate`  
+	`do shell script "$HOME/lx.sh"`  
+`end tell`  
 
-File->Export:
-As Application
-None of the options checked
+File->Export:  
+As Application  
+None of the options checked  
 
-Settings->Users and Groups->(click user)->Login Items
+Settings->Users and Groups->(click user)->Login Items  
 + Add new -> browse for application
 
 
