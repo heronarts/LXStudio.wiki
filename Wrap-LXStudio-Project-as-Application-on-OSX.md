@@ -63,5 +63,9 @@ None of the options checked
 Settings->Users and Groups->(click user)->Login Items  
 + Add new -> browse for application
 
+## Save old .jars
+
+Edit the .sh file to target a newly exported jar without recreating the app.  If you keep the old jars organized by date you can roll back if needed.
+
 
 Justin note: there is likely a better way to do this, but was having issues getting the microphone permission when directly executing the application without going through Terminal.
