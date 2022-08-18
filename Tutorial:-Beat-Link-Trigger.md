@@ -21,7 +21,7 @@ Set the clock source in the toolbar to OSC.
 ### Configure Beat Link Trigger
 
 First, from the gear icon select `Edit Setup Expression` and enter the following:
-```
+```lisp
 (swap! locals assoc :lx (osc/osc-client "localhost" 3030))
 ```
 
@@ -33,7 +33,7 @@ Note that you may substitute `localhost` and `3030` if LX Studio is running on a
 
 Next, select `Edit Beat Expression` and enter the following:
 
-```
+```lisp
 (when trigger-active?
   (osc/osc-send (:lx @locals) "/lx/tempo/beat" beat-within-bar)
   (osc/osc-send (:lx @locals) "/lx/tempo/setBPM" effective-tempo))
@@ -47,7 +47,7 @@ The first `osc-send` call sends an active beat, and the second one sends the tem
 
 Finally, repeat this process for `Edit Shutdown Expression` and enter the following to close the OSC client:
 
-```
+```lisp
 (osc/osc-close (:lx @locals))
 ```
 
