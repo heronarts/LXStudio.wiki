@@ -14,9 +14,18 @@ Configure LX Studio to receive OSC messages.
 
 [[media/LXStudio-BLT-OSC.png|width=224px|OSC Rx]]
 
-Set the clock source in the toolbar to OSC.
+Set the clock source in the toolbar to OSC. Beat trigger modulation can be enabled/disabled using the circular green button on the right. The button remains gray when disabled, and pulses green on beats when enabled and clock signal is being received.
 
 [[media/LXStudio-BLT-Tempo.png|width=188px|OSC Clock]]
+
+Pattern and effects that query the `lx.engine.tempo` object directly will not need any modifications or updates. Custom code that wishes to receive a listener callback on beat/measure events can register as follows:
+
+```java
+lx.engine.tempo.addListener(new Tempo.Listener() {
+  public void onBeat(Tempo tempo, int beat) {}
+  public void onMeasure(Tempo tempo) {}
+});
+```
 
 ### Configure Beat Link Trigger
 
