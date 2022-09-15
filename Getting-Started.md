@@ -21,11 +21,13 @@ git clone https://github.com/heronarts/LXStudio-IDE.git
 ### Add the project to eclipse
 
 In eclipse, open the project from filesystem (alternatively, Import Project should also work):
-`File -> Open Projects From Filesystem`
-`Click Directory...`
-`Choose ~/eclipse-workspace/LXStudio-IDE`
-`Click Finish`
- 
+```
+File -> Open Projects From Filesystem
+Click Directory...
+Choose ~/eclipse-workspace/LXStudio-IDE
+Click Finish
+```
+
 ### Add a run configuration
 
 Under Package Explorer in the left pane, right-click the LXStudio-IDE project and choose Run As -> Java Application
