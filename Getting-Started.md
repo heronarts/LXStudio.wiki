@@ -2,13 +2,15 @@ Looking to try out LX Studio? Start here!
 
 # How to set up an LX Studio development environment
 
-### Install the compatible Java SDK (currently Java 17 Temurin).
+### Install the compatible Java SDK
 
-https://adoptium.net/
+Current version is Java 17 Temurin, available for download from:
+
+[https://adoptium.net/](https://adoptium.net/)
 
 ### Install the eclipse IDE
 
-https://www.eclipse.org/downloads/
+[https://www.eclipse.org/downloads/](https://www.eclipse.org/downloads/)
 
 ### Clone the LXStudio-IDE git repository
 
