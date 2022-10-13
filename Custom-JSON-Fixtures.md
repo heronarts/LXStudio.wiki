@@ -103,8 +103,8 @@ Under the optional `parameters` field, variables can be defined. The `parameters
 * `default`: required, a default value for the parameter, must be of correct type
 * `label`: optional, a human-readable label for the parameter in the UI (if not supplied, the JSON key is used)
 * `description`: optional, a description of the functionality of this parameter that the UI will show on hover
-* `min`: optional, for integer parameters only, a minimum value
-* `max`: optional, for integer parameters only, a maximum value
+* `min`: optional, for integer/float parameters only, a minimum value
+* `max`: optional, for integer/float parameters only, a maximum value
 
 ### Substitutions
 
@@ -227,6 +227,7 @@ A number of indexing fields specify which LEDs in the fixture should be encoded 
 * `start`: The integer index, relative to this fixture, of the first point to include in this packet (default is 0)
 * `num`: The integer total number of pixels to send in this packet (if not specified, all points in this fixture are included)
 * `stride`: Optional, integer number of points to jump by for each sequential pixel (default is 1)
+* `repeat`: Optional, repeat each output point N times (default is 1)
 * `reverse`: Optional boolean, if `true` then the range defined will be sent in reverse order
 
 To construct a packet in which the encoded points are not all sequential, an array of `segments` may be defined. This JSON array is a list of JSON dictionaries, each defining a segment using the fields above. All of the segments will be concatenated to construct the packet.
@@ -238,7 +239,4 @@ Note that `output`/`outputs` may be specified at the top level, or directly on s
 Optional string key-value pair metadata may be passed to the model. This can be queried by animation code using the `meta(String key)` method of the `LXModel` class.
 
 Metadata may be supplied at the top-level, or attached directly to any sub-fixture definition (whether a strip, arc, or child), using the `meta` key.
-
-
-
 
