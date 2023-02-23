@@ -8,6 +8,8 @@ Download and install Beat Link Trigger here: https://github.com/Deep-Symmetry/be
 
 Pre-built releases are available for Mac/Windows: https://github.com/Deep-Symmetry/beat-link-trigger/releases
 
+*Note from Deep Symmetry Feb 2023: The BLT application bundle for macOS uses an imbedded intel-based version of java.  If you're on Apple architecture you can get around that by installing a JDK and running the BLT jar.*
+
 ### Configure LX Studio
 
 Configure LX Studio to receive OSC messages.
@@ -69,5 +71,9 @@ Finally, repeat this process for `Edit Shutdown Expression` and enter the follow
 Pioneer DJ equipment can generate a lot of local network traffic. This is not necessarily a problem, but if you are also using a local network for a large amount of LED output (e.g. ArtNet/sACN traffic), then it is generally a good idea to separate these networks. Possible approaches include:
 * use two distinct network interfaces on your LX Studio machine
 * use a physical switch that can separate the traffic with VLANs
+
+### Roadmap
+
+*Noted Feb 2023:* BLT will at some point, when hardware is available to the developer, add support for the new higher-resolution Pioneer packets which will improve tracking on the CDJ-3000s.  Keep an eye out for this update.
 
 Many thanks to [Justin Belcher](https://github.com/jkbelcher) for initial determination and documentation of these settings.
