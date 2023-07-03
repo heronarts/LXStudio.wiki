@@ -47,17 +47,17 @@ Here is example syntax indicating all possible fields. Fields are described in g
 
     { "type": "arc", 
       "x": 0, "y": 0, "z": 0,
-      "mode": "center", "radius": 100, "degrees": 90,
+      "numPoints": 50, "mode": "center", "radius": 100, "degrees": 90,
       "yaw": 0, "pitch": 0, "roll": 0 },
 
     { "type": "arc",
       "x": 0, "y": 0, "z": 0,
-      "mode": "origin", "radius": 100, "degrees": 90,
+      "numPoints": 50, "mode": "origin", "radius": 100, "degrees": 90,
       "direction": { "x": 3, "y": 1, "z": -1 } },
 
     { "type": "arc",
       "x": 0, "y": 0, "z": 0,
-      "mode": "origin", "radius": 100, "degrees": 90,
+      "numPoints": 50, "mode": "origin", "radius": 100, "degrees": 90,
       "normal": { "x": 3, "y": 1, "z": -1 }
     },
 
@@ -69,12 +69,12 @@ Here is example syntax indicating all possible fields. Fields are described in g
       "protocol": "artnet",
       "universe": 0,
       "host": "127.0.0.1",
-      "start": 0, "num": 100
+      "start": 0, "num": 50
     },
     {
       "protocol": "sacn",
       "host": "${stringParam}",
-      "start": 100, "num": 30, "reverse": true,
+      "start": 50, "num": 30, "reverse": true,
       "byteOrder": "rgbw"
     }
   ],
