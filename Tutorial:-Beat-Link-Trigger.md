@@ -72,8 +72,8 @@ Pioneer DJ equipment can generate a lot of local network traffic. This is not ne
 * use two distinct network interfaces on your LX Studio machine
 * use a physical switch that can separate the traffic with VLANs
 
-### Roadmap
+### Hardware Compatibility
 
-*Noted Feb 2023:* BLT will at some point, when hardware is available to the developer, add support for the new higher-resolution Pioneer packets which will improve tracking on the CDJ-3000s.  Keep an eye out for this update.
+BLT added support for CDJ 3000s in [v7.3.0](https://github.com/Deep-Symmetry/beat-link-trigger/releases/tag/v7.3.0) released November 2023.
 
 Many thanks to [Justin Belcher](https://github.com/jkbelcher) for initial determination and documentation of these settings.
