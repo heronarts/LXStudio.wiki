@@ -1,1 +1,0 @@
-Pattern construction tutorial coming soon
